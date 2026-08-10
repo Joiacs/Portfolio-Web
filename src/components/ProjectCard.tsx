@@ -17,7 +17,16 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
           transition={{ type: 'spring', stiffness: 180, damping: 22 }}
           className="relative aspect-[16/9] overflow-hidden border-b border-line bg-bg md:aspect-[21/8]"
         >
-          <ProjectVisualPreview visual={project.visual} />
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={`${project.name} interface screenshot`}
+              loading="lazy"
+              className="h-full w-full object-cover object-top"
+            />
+          ) : (
+            <ProjectVisualPreview visual={project.visual!} />
+          )}
         </motion.div>
 
         <div className="flex flex-col gap-6 p-7 md:flex-row md:justify-between md:p-9">

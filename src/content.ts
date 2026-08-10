@@ -1,5 +1,8 @@
 // All site copy lives here. Edit freely — components read from this file only.
 
+import parlayersScreenshot from './assets/parlayersportfolio.png'
+import broadbandScreenshot from './assets/broadbandportfolio.png'
+
 export interface HeroContent {
   name: string
   role: string
@@ -19,7 +22,7 @@ export const hero: HeroContent = {
   ctaSecondary: { label: 'Get in touch', href: '#contact' },
 }
 
-export type ProjectVisual = 'parlayers' | 'broadband' | 'covid'
+export type ProjectVisual = 'covid'
 
 export interface Project {
   id: string
@@ -31,7 +34,10 @@ export interface Project {
   role: string
   description: string
   stack: string[]
-  visual: ProjectVisual
+  /** Real product screenshot, shown as-is. Takes priority over `visual`. */
+  image?: string
+  /** Generated placeholder visual, used when no screenshot is available. */
+  visual?: ProjectVisual
 }
 
 export const projects: Project[] = [
@@ -46,7 +52,7 @@ export const projects: Project[] = [
     description:
       'Real-time sports betting analytics platform surfacing +EV plays and arbitrage opportunities across 80+ sportsbooks for 1,000+ active users. Built the Svelte + TypeScript + Vite frontend with Tailwind, Python backend services ingesting and normalizing live odds data, and a Supabase (PostgreSQL) data layer handling auth, subscriptions, and real-time updates.',
     stack: ['Svelte', 'TypeScript', 'Vite', 'Tailwind', 'Python', 'Supabase', 'PostgreSQL'],
-    visual: 'parlayers',
+    image: parlayersScreenshot,
   },
   {
     id: 'broadband',
@@ -59,7 +65,7 @@ export const projects: Project[] = [
     description:
       'Interactive nationwide broadband map built in React.js, filtering coverage by ISP, speed, and geographic layer. Python pipeline processing M-Lab speed-test data from BigQuery into PostgreSQL; geospatial layers served with GeoServer as GeoJSON; optimized spatial queries for fast large-scale rendering.',
     stack: ['React', 'Python', 'BigQuery', 'PostgreSQL', 'GeoServer', 'GeoJSON'],
-    visual: 'broadband',
+    image: broadbandScreenshot,
   },
   {
     id: 'covid',

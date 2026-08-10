@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-bg: #0a0a0b;
+  --color-bg-raised: #131316;
+  --color-ink: #f4f2ec;
+  --color-ink-dim: #96938c;
+  --color-ink-faint: #827f78;
+  --color-line: rgba(244, 242, 236, 0.1);
+  --color-line-strong: rgba(244, 242, 236, 0.18);
+  --color-accent: #ff4d2e;
+  --color-accent-ink: #1a0400;
+  --color-selection: rgba(255, 77, 46, 0.3);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f2efe8;
+  --color-bg-raised: #ffffff;
+  --color-ink: #100f0d;
+  --color-ink-dim: #55524a;
+  --color-ink-faint: #646058;
+  --color-line: rgba(16, 15, 13, 0.12);
+  --color-line-strong: rgba(16, 15, 13, 0.22);
+  --color-accent: #c02f0a;
+  --color-accent-ink: #fff7f2;
+  --color-selection: rgba(214, 58, 16, 0.18);
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* thin, quiet scrollbar that fits the editorial tone */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}

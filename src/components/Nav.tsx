@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { nav } from '@/content'
 import { ThemeToggle } from './ThemeToggle'
+import { swarmActive } from '@/lib/swarm'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -16,14 +17,21 @@ export function Nav() {
 
   return (
     <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      // On a build visit the planner frames the nav instead of framer sliding it in.
+      initial={swarmActive ? undefined : { y: -24, opacity: 0 }}
+      animate={swarmActive ? undefined : { y: 0, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.05 }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled ? 'bg-bg/85 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10">
+      {/* The frame step sits here, not on the header: the header's className changes on scroll,
+          and React rewriting it would drop the class swarm-build uses to mark it built. */}
+      <nav
+        data-swarm-step="frame"
+        data-swarm-label="nav"
+        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10"
+      >
         <a
           href="#top"
           className="font-mono text-sm font-medium tracking-wide text-ink transition-colors hover:text-accent"

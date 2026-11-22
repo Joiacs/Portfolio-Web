@@ -1,4 +1,5 @@
 import { footer } from '@/content'
+import { replaySwarm } from '@/lib/swarm'
 
 export function Footer() {
   return (
@@ -22,7 +23,20 @@ export function Footer() {
           ))}
         </div>
 
-        <p>{footer.builtWith}</p>
+        <p>
+          {footer.builtWith}
+          {/* Rebuilds the page with the agent crew; pointless with reduced motion, so hidden there. */}
+          <span className="motion-reduce:hidden">
+            {' · '}
+            <button
+              type="button"
+              onClick={replaySwarm}
+              className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
+            >
+              Watch it build
+            </button>
+          </span>
+        </p>
       </div>
     </footer>
   )

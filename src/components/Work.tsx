@@ -4,7 +4,7 @@ import { ProjectCard } from './ProjectCard'
 
 export function Work() {
   return (
-    <section id="work" className="relative z-10 px-6 py-24 md:px-10 md:py-32">
+    <section id="work" data-swarm className="relative z-10 px-6 py-12 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           index="01"

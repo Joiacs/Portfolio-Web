@@ -19,6 +19,10 @@
 
 :root {
   color-scheme: dark;
+
+  /* swarm-build: selection boxes and badges in the site accent, labels in the site mono */
+  --sb-select: var(--color-accent);
+  --sb-mono: var(--font-mono);
 }
 
 :root[data-theme='light'] {

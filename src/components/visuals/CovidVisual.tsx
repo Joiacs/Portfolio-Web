@@ -1,5 +1,9 @@
 import { BrowserChrome } from './BrowserChrome'
 
+// Bar heights (chart units, baseline at y=190) tracing the active-cases curve.
+const DAILY_CASES = [2, 4, 8, 15, 29, 54, 99, 142, 164, 157, 118, 69, 35, 16, 6, 2]
+const BAR_STEP = 400 / DAILY_CASES.length
+
 export function CovidVisual() {
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
@@ -22,6 +26,22 @@ export function CovidVisual() {
             </linearGradient>
           </defs>
           <rect width="400" height="190" fill="url(#graph-grid)" />
+
+          {/* daily new cases; on a build visit the analyst drags each bar up */}
+          <g data-swarm-step="grow" data-swarm-label="daily cases">
+            {DAILY_CASES.map((h, i) => (
+              <rect
+                key={i}
+                data-swarm-bar
+                x={i * BAR_STEP + 3}
+                y={190 - h}
+                width={BAR_STEP - 6}
+                height={h}
+                fill="var(--color-accent)"
+                fillOpacity="0.14"
+              />
+            ))}
+          </g>
 
           {/* infection curve fill + line */}
           <path

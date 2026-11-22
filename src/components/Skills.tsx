@@ -4,7 +4,7 @@ import { Reveal } from './Reveal'
 
 function SkillRow({ label, items, delay }: { label: string; items: string[]; delay: number }) {
   return (
-    <Reveal delay={delay}>
+    <Reveal delay={delay} step="frame" label={label.split(' ')[0].toLowerCase()}>
       <div className="grid grid-cols-1 gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-6 md:py-8">
         <span className="font-mono text-xs uppercase tracking-wide text-ink-faint md:col-span-3">
           {label}
@@ -28,7 +28,7 @@ function SkillRow({ label, items, delay }: { label: string; items: string[]; del
 
 export function Skills() {
   return (
-    <section id="skills" className="relative z-10 px-6 py-24 md:px-10 md:py-32">
+    <section id="skills" data-swarm className="relative z-10 px-6 py-12 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading index="03" title="Skills" />
 
@@ -36,7 +36,7 @@ export function Skills() {
           <SkillRow label="Languages & Frameworks" items={skills.languagesAndFrameworks} delay={0} />
           <SkillRow label="Areas" items={skills.areas} delay={0.06} />
 
-          <Reveal delay={0.12}>
+          <Reveal delay={0.12} step="frame" label="education">
             <div className="grid grid-cols-1 gap-3 py-7 md:grid-cols-12 md:gap-6 md:py-8">
               <span className="font-mono text-xs uppercase tracking-wide text-ink-faint md:col-span-3">
                 Education

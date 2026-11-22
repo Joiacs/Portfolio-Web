@@ -4,7 +4,7 @@ import { Reveal } from './Reveal'
 
 export function Experience() {
   return (
-    <section id="experience" className="relative z-10 px-6 py-24 md:px-10 md:py-32">
+    <section id="experience" data-swarm className="relative z-10 px-6 py-12 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading index="02" title="Experience" />
 
@@ -30,7 +30,11 @@ export function Experience() {
                   </p>
 
                   {item.details && (
-                    <ul className="mt-3 space-y-1.5">
+                    <ul
+                      data-swarm-step="check"
+                      data-swarm-label={item.company.split(' ')[0].toLowerCase()}
+                      className="mt-3 space-y-1.5"
+                    >
                       {item.details.map((detail) => (
                         <li
                           key={detail}

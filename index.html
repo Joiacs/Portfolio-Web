@@ -11,6 +11,19 @@
     />
     <meta name="theme-color" content="#0a0a0b" />
     <title>Joseph Iacono — Full-Stack Developer</title>
+    <!-- swarm-build: decides before first paint whether this visit builds itself (see src/lib/swarm.ts) -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement, k = 'swarm-build';
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (navigator.connection && navigator.connection.saveData) return;
+          if (localStorage.getItem(k + '-off') === '1') return;
+          d.classList.add('swarm-js');
+          setTimeout(function () { if (!window.__swarmBuild) d.classList.remove('swarm-js'); }, 6000);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

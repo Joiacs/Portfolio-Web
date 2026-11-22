@@ -22,6 +22,24 @@ export const hero: HeroContent = {
   ctaSecondary: { label: 'Get in touch', href: '#contact' },
 }
 
+/** When I started working professionally (Ideva / X-Lab, May 2022). Drives the years-of-experience stat. */
+const CAREER_START = new Date(2022, 4, 1) // months are 0-based: 4 = May
+
+/** Whole years since CAREER_START, worked out in the visitor's browser, so it ticks up each May on its own. */
+function yearsSince(start: Date, now = new Date()) {
+  const years = now.getFullYear() - start.getFullYear()
+  const beforeAnniversary =
+    now.getMonth() < start.getMonth() ||
+    (now.getMonth() === start.getMonth() && now.getDate() < start.getDate())
+  return beforeAnniversary ? years - 1 : years
+}
+
+/** Headline numbers under the hero. The swarm counts these up on a build visit. */
+export const stats = [
+  { value: `${yearsSince(CAREER_START)}+`, label: 'Years experience' },
+  { value: '1,000+', label: 'Active users' },
+]
+
 export type ProjectVisual = 'covid'
 
 export interface Project {
@@ -50,14 +68,14 @@ export const projects: Project[] = [
     period: 'Jul 2025 — Present',
     role: 'Full-Stack Developer',
     description:
-      'Real-time sports betting analytics platform surfacing +EV plays and arbitrage opportunities across 80+ sportsbooks for 1,000+ active users. Built the Svelte + TypeScript + Vite frontend with Tailwind, Python backend services ingesting and normalizing live odds data, and a Supabase (PostgreSQL) data layer handling auth, subscriptions, and real-time updates.',
+      'Real-time sports analytics platform surfacing +EV plays and arbitrage opportunities across 80+ sportsbooks for 1,000+ active users. Built the Svelte + TypeScript + Vite frontend with Tailwind, Python backend services ingesting and normalizing live odds data, and a Supabase (PostgreSQL) data layer handling auth, subscriptions, and real-time updates.',
     stack: ['Svelte', 'TypeScript', 'Vite', 'Tailwind', 'Python', 'Supabase', 'PostgreSQL'],
     image: parlayersScreenshot,
   },
   {
     id: 'broadband',
     index: '02',
-    name: 'Canada Broadband Map',
+    name: 'Broadband Map',
     href: 'https://broadbandmapping.com',
     hrefLabel: 'broadbandmapping.com',
     period: 'May 2022 — May 2024',
@@ -93,6 +111,13 @@ export const experience: ExperienceItem[] = [
     company: 'Parlayers Fantasy Sports Inc',
     role: 'Full-Stack Developer',
     period: 'Jul 2025 — Present',
+    details: [
+      'Built a real-time sports analytics platform covering 80+ sportsbooks (Svelte, TypeScript, Vite)',
+      'Developed Python backend services on AWS to normalize and compare live sportsbook data',
+      'Designed the PostgreSQL data layer for auth, subscriptions, and real-time updates for 1,000+ users',
+      'Built a responsive Tailwind UI with odds comparison tables and calculators',
+      'Developed a SwiftUI iOS app on the Parlayers API with push notifications and Supabase auth',
+    ],
   },
   {
     company: 'Ideva Inc',
@@ -100,14 +125,22 @@ export const experience: ExperienceItem[] = [
     role: 'Full-Stack Developer',
     period: 'May 2022 — Present',
     details: [
-      'Shipped a Swift iOS networking app with QR-code contact sharing and Firebase',
-      'Built client sites including a logistics site with a lead-capture quote system',
+      'Launched a Swift iOS networking app for instant contact sharing via custom QR codes',
+      'Integrated Firebase for auth, real-time storage, and cross-device profile sync',
+      'Built a logistics company website with a lead-capture quote system',
+      'Delivered client web and mobile apps end-to-end, from requirements to deployment',
     ],
   },
   {
     company: 'X-Lab',
     role: 'Software Developer',
     period: 'May 2022 — May 2024',
+    details: [
+      'Engineered an interactive Canada-wide broadband map in React, filtering by ISP, speed, and region',
+      'Built a Python pipeline moving M-Lab speed-test data from BigQuery into PostgreSQL',
+      'Published geospatial layers with GeoServer, serving GeoJSON for coverage overlays',
+      'Optimized PostgreSQL spatial queries to keep large-scale map rendering fast',
+    ],
   },
 ]
 

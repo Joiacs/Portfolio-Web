@@ -4,7 +4,7 @@ import { Reveal } from './Reveal'
 
 export function Experience() {
   return (
-    <section id="experience" data-swarm className="relative z-10 px-6 py-12 md:px-10 md:py-32">
+    <section id="experience" data-swarm className="relative z-10 px-6 py-12 md:px-10 md:py-16">
       <div className="mx-auto max-w-6xl">
         <SectionHeading index="02" title="Experience" />
 

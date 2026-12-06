@@ -1,7 +1,7 @@
 // All site copy lives here. Edit freely — components read from this file only.
 
-import parlayersScreenshot from './assets/parlayersportfolio.png'
 import broadbandScreenshot from './assets/broadbandportfolio.png'
+import blazeScreenshot from './assets/blazeportfolio.png'
 
 export interface HeroContent {
   name: string
@@ -48,53 +48,61 @@ export interface Project {
   name: string
   href?: string
   hrefLabel?: string
+  /** A write-up to link as "Read the paper", e.g. a PDF in public/. */
+  paperHref?: string
   period: string
   role: string
   description: string
+  /** Tech chips. Names that match a key in techLogos.ts get that logo. */
   stack: string[]
   /** Real product screenshot, shown as-is. Takes priority over `visual`. */
   image?: string
+  /** Which part of the screenshot stays in view when the card crops it. Default 'top'.
+   *  'center' centres it on desktop and pins it left on phones, where the card crops the sides. */
+  imagePosition?: 'top' | 'center'
   /** Generated placeholder visual, used when no screenshot is available. */
   visual?: ProjectVisual
 }
 
 export const projects: Project[] = [
   {
-    id: 'parlayers',
-    index: '01',
-    name: 'Parlayers Fantasy Sports',
-    href: 'https://parlayersfs.com',
-    hrefLabel: 'parlayersfs.com',
-    period: 'Jul 2025 — Present',
-    role: 'Full-Stack Developer',
-    description:
-      'Real-time sports analytics platform surfacing +EV plays and arbitrage opportunities across 80+ sportsbooks for 1,000+ active users. Built the Svelte + TypeScript + Vite frontend with Tailwind, Python backend services ingesting and normalizing live odds data, and a Supabase (PostgreSQL) data layer handling auth, subscriptions, and real-time updates.',
-    stack: ['Svelte', 'TypeScript', 'Vite', 'Tailwind', 'Python', 'Supabase', 'PostgreSQL'],
-    image: parlayersScreenshot,
-  },
-  {
     id: 'broadband',
-    index: '02',
-    name: 'Broadband Map',
-    href: 'https://broadbandmapping.com',
-    hrefLabel: 'broadbandmapping.com',
+    index: '01',
+    name: 'Canada Broadband',
+    href: 'https://canada-broadband.vercel.app/en',
+    hrefLabel: 'canada-broadband.vercel.app',
     period: 'May 2022 — May 2024',
     role: 'Software Developer · X-Lab',
     description:
-      'Interactive nationwide broadband map built in React.js, filtering coverage by ISP, speed, and geographic layer. Python pipeline processing M-Lab speed-test data from BigQuery into PostgreSQL; geospatial layers served with GeoServer as GeoJSON; optimized spatial queries for fast large-scale rendering.',
-    stack: ['React', 'Python', 'BigQuery', 'PostgreSQL', 'GeoServer', 'GeoJSON'],
+      'Interactive Canada-wide broadband map built in React.js, filtering coverage by ISP, speed, and geographic layer. Python pipeline processing M-Lab speed-test data from BigQuery into PostgreSQL; geospatial layers served with GeoServer as GeoJSON; optimized spatial queries for fast large-scale rendering.',
+    stack: ['React', 'Python', 'BigQuery', 'PostgreSQL', 'Supabase', 'QGIS', 'GeoJSON'],
     image: broadbandScreenshot,
+  },
+  {
+    id: 'blaze',
+    index: '02',
+    name: 'Blaze Business Card',
+    href: 'https://apps.apple.com/us/app/blaze-business-card/id6612034912',
+    hrefLabel: 'App Store',
+    period: 'Launched Aug 2024',
+    role: 'Full-Stack Developer · Ideva',
+    description:
+      'Digital business card app for iPhone and iPad, live on the App Store. Users build custom scannable QR codes that carry their contact details, socials, website, and payment links; one scan adds everything to the other person’s contacts. Built in Swift with Firebase for authentication, real-time storage, and cross-device profile sync, plus in-app lead capture and a home-screen widget for instant sharing.',
+    stack: ['Swift', 'SwiftUI', 'Supabase', 'Firebase', 'WidgetKit'],
+    image: blazeScreenshot,
+    imagePosition: 'center',
   },
   {
     id: 'covid',
     index: '03',
     name: 'COVID-19 Predictive Model',
-    period: 'Dec 2020 — Jul 2021',
+    period: 'Dec 2021 — Jul 2022',
     role: 'Independent Research',
     description:
-      'Epidemiological model built with differential equations and statistical analysis in Python; calibrated against case data from Spain, Italy, the US, UK, and France; 95% prediction accuracy validated through reproduction-number analysis.',
+      'Epidemiological model built with differential equations and statistical analysis in Python; calibrated against case data from Spain, Italy, the US, UK, and France; prediction accuracy validated through reproduction-number analysis.',
     stack: ['Python', 'NumPy', 'SciPy', 'Differential Equations', 'Statistical Analysis'],
     visual: 'covid',
+    paperHref: '/covid-19-sir-models.pdf',
   },
 ]
 
@@ -107,18 +115,6 @@ export interface ExperienceItem {
 }
 
 export const experience: ExperienceItem[] = [
-  {
-    company: 'Parlayers Fantasy Sports Inc',
-    role: 'Full-Stack Developer',
-    period: 'Jul 2025 — Present',
-    details: [
-      'Built a real-time sports analytics platform covering 80+ sportsbooks (Svelte, TypeScript, Vite)',
-      'Developed Python backend services on AWS to normalize and compare live sportsbook data',
-      'Designed the PostgreSQL data layer for auth, subscriptions, and real-time updates for 1,000+ users',
-      'Built a responsive Tailwind UI with odds comparison tables and calculators',
-      'Developed a SwiftUI iOS app on the Parlayers API with push notifications and Supabase auth',
-    ],
-  },
   {
     company: 'Ideva Inc',
     location: 'Laval, CA',
@@ -171,7 +167,7 @@ export const skills = {
 export const education = {
   degree: 'B.Eng. Mechanical Engineering',
   school: 'McGill University',
-  detail: 'CGPA 3.87/4.0',
+  detail: 'CGPA 3.9 / 4',
 }
 
 export interface SocialLink {
@@ -182,8 +178,7 @@ export interface SocialLink {
 export const footer = {
   email: 'josephiacono5@gmail.com',
   social: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'GitHub', href: 'https://github.com/Joiacs' },
   ] satisfies SocialLink[],
   builtWith: 'Built with React',
 }

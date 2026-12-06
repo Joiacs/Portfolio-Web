@@ -3,7 +3,7 @@ import { Reveal } from './Reveal'
 
 export function Contact() {
   return (
-    <section id="contact" data-swarm className="relative z-10 px-6 py-14 md:px-10 md:py-40">
+    <section id="contact" data-swarm className="relative z-10 px-6 py-14 md:px-10 md:pt-16 md:pb-40">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p

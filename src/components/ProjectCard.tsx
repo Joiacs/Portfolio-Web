@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
 import type { Project } from '@/content'
 import { Reveal } from './Reveal'
 import { ProjectVisualPreview } from './visuals'
+import { techLogos } from '@/techLogos'
 
 export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: number }) {
   return (
@@ -24,7 +26,7 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
                 src={project.image}
                 alt={`${project.name} interface screenshot`}
                 loading="lazy"
-                className="h-full w-full object-cover object-top"
+                className={`h-full w-full object-cover ${project.imagePosition === 'center' ? 'object-left md:object-center' : 'object-top-left'}`}
               />
             ) : (
               <ProjectVisualPreview visual={project.visual!} />
@@ -49,21 +51,11 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
                 {project.description}
               </p>
 
-              {project.href && (
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group/link mt-5 inline-flex w-fit items-center gap-1.5 font-mono text-xs text-ink transition-colors hover:text-accent"
-                >
-                  {project.hrefLabel}
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                  >
-                    ↗
-                  </span>
-                </a>
+              {(project.href || project.paperHref) && (
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                  {project.href && <CardLink href={project.href}>{project.hrefLabel}</CardLink>}
+                  {project.paperHref && <CardLink href={project.paperHref}>Read the paper · PDF</CardLink>}
+                </div>
               )}
             </div>
 
@@ -71,8 +63,20 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
               {project.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink-dim"
+                  className={`inline-flex items-center gap-1.5 rounded-full border border-line py-1 pr-2.5 font-mono text-[10px] uppercase tracking-wide text-ink-dim ${techLogos[tech] ? 'pl-1.5' : 'pl-2.5'}`}
                 >
+                  {techLogos[tech] && (
+                    // Decorative: the chip's text already names the tech.
+                    <img
+                      src={techLogos[tech]}
+                      alt=""
+                      aria-hidden="true"
+                      width={14}
+                      height={14}
+                      loading="lazy"
+                      className="size-3.5 shrink-0 rounded-[3px] object-contain"
+                    />
+                  )}
                   {tech}
                 </li>
               ))}
@@ -81,5 +85,24 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
         </motion.article>
       </Reveal>
     </div>
+  )
+}
+
+function CardLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className="group/link inline-flex w-fit items-center gap-1.5 font-mono text-xs text-ink transition-colors hover:text-accent"
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+      >
+        ↗
+      </span>
+    </a>
   )
 }

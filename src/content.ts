@@ -119,7 +119,7 @@ export const experience: ExperienceItem[] = [
     company: 'Ideva Inc',
     location: 'Laval, CA',
     role: 'Full-Stack Developer',
-    period: 'May 2022 — Present',
+    period: 'May 2023 — Present',
     details: [
       'Launched a Swift iOS networking app for instant contact sharing via custom QR codes',
       'Integrated Firebase for auth, real-time storage, and cross-device profile sync',
